@@ -1,0 +1,28 @@
+def get_reply(message):
+    """Return a reply based on the user's message."""
+    message = message.lower().strip()
+
+    if message == "hello":
+        return "Hi!"
+    elif message == "how are you":
+        return "I'm fine, thanks!"
+    elif message == "bye":
+        return "Goodbye!"
+    else:
+        return "Sorry, I don't understand that."
+
+
+def chat():
+    """Run the chatbot loop until the user types 'bye'."""
+    print("Chatbot: Hello! Type 'bye' to exit.")
+
+    while True:
+        user_input = input("You: ")
+        reply = get_reply(user_input)
+        print("Chatbot:", reply)
+
+        if user_input.lower().strip() == "bye":
+            break
+
+
+chat()
